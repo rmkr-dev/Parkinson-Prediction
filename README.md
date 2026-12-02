@@ -60,4 +60,15 @@ The pipeline is executed using the standard `spark-submit` command.
 
 The file `config/settings.yaml` controls all parameters for the job, including data paths, feature columns, and model hyperparameters. Review this file before execution.
 
+## 5. Testing & Code Quality
+
+Run formatting, lint, and unit tests locally (non-Spark dependencies):
+
+```bash
+pip install -r requirements.txt
+black --check .
+flake8 src/ --count --select=E9,F63,F7,F82 --show-source --statistics
+pytest -q
+```
+
 ---
