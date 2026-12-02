@@ -6,10 +6,13 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -17,15 +20,14 @@ jobs:
     - name: Set up Python 3.x
       uses: actions/setup-python@v5
       with:
-        python-version: '3.x'
+        python-version: '3.12'
         cache: 'pip'
 
-    - name: Install Linting Tools
-      # Install non-Spark dependencies for code quality checks
+    - name: Install Dependencies and Linting Tools
+      # Install non-Spark dependencies for code quality checks and unit tests
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
-        pip install flake8 black
 
     - name: Check code formatting with Black
       run: black --check .
@@ -34,6 +36,9 @@ jobs:
       run: |
         # Only check for critical errors in the source code
         flake8 src/ --count --select=E9,F63,F7,F82 --show-source --statistics
-        
+
+    - name: Run Unit Tests
+      run: pytest -q
+
     - name: PySpark Code Check (Simulated)
       run: echo "Code structure verified. Full PySpark execution requires a Spark cluster."

@@ -1,6 +1,5 @@
 from src.utils import load_config, spark_confusion_matrix, init_spark_session
 import sys
-import os
 
 from pyspark.ml.feature import VectorAssembler, StandardScaler
 from pyspark.ml.classification import (
@@ -8,7 +7,6 @@ from pyspark.ml.classification import (
     RandomForestClassifier,
     GBTClassifier,
 )
-from pyspark.ml import Pipeline
 from sklearn.metrics import classification_report
 
 # Use logging instead of print in a production Spark job
@@ -101,7 +99,7 @@ def run_parkinsons_pipeline():
             continue
 
         # Evaluation using the custom utility function
-        cm, pdf = spark_confusion_matrix(model_trained, test_spark)
+        cm, pdf = spark_confusion_matrix(model_trained, test_spark, label_col="label")
 
         logger.info("Confusion Matrix:\n" + str(cm))
         logger.info(
